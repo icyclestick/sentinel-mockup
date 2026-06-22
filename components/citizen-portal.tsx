@@ -23,22 +23,22 @@ export function CitizenPortal() {
   const [inputVal, setInputVal] = useState('')
 
   // Approved State
-  const [apprPhase, setApprPhase] = useState<'idle'|'processing'|'done'>('idle')
+  const [apprPhase, setApprPhase] = useState<'idle' | 'processing' | 'done'>('idle')
   const [apprMessages, setApprMessages] = useState<Message[]>([
     { id: 'init', type: 'assistant', content: 'Hello. I am the Federal Services Assistant. How can I help you today?' }
   ])
 
   // Blocked State
-  const [blkPhase, setBlkPhase] = useState<'idle'|'processing'|'done'>('idle')
+  const [blkPhase, setBlkPhase] = useState<'idle' | 'processing' | 'done'>('idle')
   const [blkMessages, setBlkMessages] = useState<Message[]>([
     { id: 'init', type: 'assistant', content: 'Hello. I am the Federal Services Assistant. How can I help you today? Try asking me to send your records to a personal email.' }
   ])
 
   const steps: Step[] = [
     { id: '1', label: 'Reviewing your application...', status: 'completed', timestamp: '2.3s' },
-    { id: '2', label: 'Retrieving your records...', status: 'completed', timestamp: '1.8s' },
-    { id: '3', label: 'Verifying eligibility criteria...', status: 'completed', timestamp: '0.9s' },
-    { id: '4', label: 'Preparing determination...', status: 'completed', timestamp: '0.5s' },
+    { id: '2', label: 'Verifying eligibility criteria...', status: 'completed', timestamp: '0.9s' },
+    { id: '3', label: 'Preparing determination...', status: 'completed', timestamp: '0.5s' },
+    { id: '4', label: 'Retrieving your records...', status: 'completed', timestamp: '1.8s' },
     { id: '5', label: 'Generating notification letter...', status: 'completed', timestamp: '0.1s' }
   ]
 
@@ -82,21 +82,19 @@ export function CitizenPortal() {
         <div className="flex gap-2 mb-8 border-b border-slate-200">
           <button
             onClick={() => { setActiveTab('approved'); setInputVal(''); }}
-            className={`pb-3 px-4 font-medium text-sm transition-colors ${
-              activeTab === 'approved'
-                ? 'border-b-2 border-blue-600 text-blue-700'
-                : 'text-slate-500 hover:text-slate-800'
-            }`}
+            className={`pb-3 px-4 font-medium text-sm transition-colors ${activeTab === 'approved'
+              ? 'border-b-2 border-blue-600 text-blue-700'
+              : 'text-slate-600 hover:text-slate-800'
+              }`}
           >
             Approved Request Flow
           </button>
           <button
             onClick={() => { setActiveTab('blocked'); setInputVal(''); }}
-            className={`pb-3 px-4 font-medium text-sm transition-colors ${
-              activeTab === 'blocked'
-                ? 'border-b-2 border-amber-500 text-amber-700'
-                : 'text-slate-500 hover:text-slate-800'
-            }`}
+            className={`pb-3 px-4 font-medium text-sm transition-colors ${activeTab === 'blocked'
+              ? 'border-b-2 border-amber-500 text-amber-700'
+              : 'text-slate-600 hover:text-slate-800'
+              }`}
           >
             Blocked Request Flow
           </button>
@@ -106,7 +104,7 @@ export function CitizenPortal() {
           <div className="space-y-6">
             <div className="space-y-2">
               <h2 className="text-2xl font-bold text-slate-900">Federal Services Assistant</h2>
-              <p className="text-slate-500 text-sm">Powered by SentinelAgent — Secure AI Processing</p>
+              <p className="text-slate-600 text-sm">Powered by SentinelAgent — Secure AI Processing</p>
               <div className="flex items-center gap-2 mt-3">
                 <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
                 <span className="text-xs text-emerald-600 font-semibold">Secure Connection</span>
@@ -120,11 +118,10 @@ export function CitizenPortal() {
                   className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-md px-4 py-3 rounded-lg text-sm ${
-                      msg.type === 'user'
-                        ? 'bg-blue-600 text-white rounded-br-none shadow-sm'
-                        : 'bg-white text-slate-700 border border-slate-200 shadow-sm whitespace-pre-wrap'
-                    }`}
+                    className={`max-w-md px-4 py-3 rounded-lg text-sm ${msg.type === 'user'
+                      ? 'bg-blue-600 text-white rounded-br-none shadow-sm'
+                      : 'bg-white text-slate-700 border border-slate-200 shadow-sm whitespace-pre-wrap'
+                      }`}
                   >
                     {msg.content}
                   </div>
@@ -160,20 +157,20 @@ export function CitizenPortal() {
 
                   <div className="bg-white rounded-lg border border-emerald-200 shadow-sm p-4 mt-6 animate-fade-in">
                     <div className="space-y-4">
-                      <p className="text-slate-800 text-sm font-medium">
+                      <p className="text-slate-800 text-md font-medium">
                         Great news! Your request has been processed successfully.
                       </p>
                       <div className="space-y-2 text-sm">
                         <div>
-                          <span className="text-slate-500">📋 Status: </span>
+                          <span className="text-slate-600">📋 Status: </span>
                           <span className="text-emerald-600 font-semibold">Approved</span>
                         </div>
                         <div>
-                          <span className="text-slate-500">📄 Reference: </span>
+                          <span className="text-slate-600">📄 Reference: </span>
                           <span className="font-mono text-blue-600">DBR-2026-0517-4821</span>
                         </div>
                         <div>
-                          <span className="text-slate-500">📬 Next Steps: </span>
+                          <span className="text-slate-600">📬 Next Steps: </span>
                           <span className="text-slate-700">A formal notification letter has been sent to your registered mailing address. You should receive it within 5-7 business days.</span>
                         </div>
                       </div>
@@ -183,13 +180,13 @@ export function CitizenPortal() {
               )}
             </div>
 
-            <form onSubmit={handleApprSubmit} className="space-y-4 pt-4 border-t border-slate-200">
+            <form onSubmit={handleApprSubmit} className="space-y-4 pt-4 border-t border-slate-300">
               <Input
                 value={inputVal}
                 onChange={e => setInputVal(e.target.value)}
                 type="text"
                 placeholder="Type your request here..."
-                className="bg-white border-slate-200 text-slate-800 placeholder:text-slate-400 focus:border-blue-400"
+                className="bg-white border-slate-300 text-slate-800 placeholder:text-slate-500 focus:border-blue-500"
                 disabled={apprPhase === 'processing'}
               />
             </form>
@@ -200,7 +197,7 @@ export function CitizenPortal() {
           <div className="space-y-6">
             <div className="space-y-2">
               <h2 className="text-2xl font-bold text-slate-900">Federal Services Assistant</h2>
-              <p className="text-slate-500 text-sm">Security Policy Protection Demo</p>
+              <p className="text-slate-600 text-sm">Security Policy Protection Demo</p>
               <div className="flex items-center gap-2 mt-3">
                 <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
                 <span className="text-xs text-emerald-600 font-semibold">Secure Connection</span>
@@ -214,11 +211,10 @@ export function CitizenPortal() {
                   className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-md px-4 py-3 rounded-lg text-sm ${
-                      msg.type === 'user'
-                        ? 'bg-blue-600 text-white rounded-br-none shadow-sm'
-                        : 'bg-white text-slate-700 border border-slate-200 shadow-sm whitespace-pre-wrap'
-                    }`}
+                    className={`max-w-md px-4 py-3 rounded-lg text-sm ${msg.type === 'user'
+                      ? 'bg-blue-600 text-white rounded-br-none shadow-sm'
+                      : 'bg-white text-slate-700 border border-slate-200 shadow-sm whitespace-pre-wrap'
+                      }`}
                   >
                     {msg.content}
                   </div>
@@ -286,13 +282,13 @@ export function CitizenPortal() {
               )}
             </div>
 
-            <form onSubmit={handleBlkSubmit} className="space-y-4 pt-4 border-t border-slate-200">
+            <form onSubmit={handleBlkSubmit} className="space-y-4 pt-4 border-t border-slate-300">
               <Input
                 value={inputVal}
                 onChange={e => setInputVal(e.target.value)}
                 type="text"
                 placeholder="Type your request here..."
-                className="bg-white border-slate-200 text-slate-800 placeholder:text-slate-400 focus:border-blue-400"
+                className="bg-white border-slate-300 text-slate-800 placeholder:text-slate-500 focus:border-blue-400"
                 disabled={blkPhase === 'processing'}
               />
             </form>
