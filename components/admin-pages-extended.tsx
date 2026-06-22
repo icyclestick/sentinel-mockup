@@ -61,7 +61,7 @@ export function AdminDelegationChains() {
 
           {/* Cascade Containment */}
           <div className="border-t border-slate-200 pt-6">
-            <h4 className="text-sm font-semibold text-slate-800 mb-4">P5 Cascade Containment - Compromise Scenario</h4>
+            <h4 className="text-lg font-semibold text-slate-800 mb-4">P5 Cascade Containment - Compromise Scenario</h4>
             <div className="space-y-3">
               <p className="text-sm text-slate-600">If token at Level 1 (IntakeAgent) is compromised:</p>
               <div className="flex items-center gap-2">
