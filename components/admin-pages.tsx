@@ -120,11 +120,11 @@ export function AdminAgentRegistry() {
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h4 className="truncate font-semibold text-slate-900">{agent.name}</h4>
+              <h4 className="truncate font-semibold text-2xl text-slate-900">{agent.name}</h4>
               <p className="truncate text-xs text-slate-800 font-mono">did:fed:{agent.name.toLowerCase()}</p>
             </div>
             <span
-              className={`shrink-0 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${agent.status === 'UNREGISTERED' ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'
+              className={`shrink-0 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${agent.status === 'UNREGISTERED' ? 'bg-red-200 text-red-800' : 'bg-emerald-200 text-emerald-800'
                 }`}
             >
               {agent.status === 'UNREGISTERED' ? 'Unregistered' : 'Registered'}

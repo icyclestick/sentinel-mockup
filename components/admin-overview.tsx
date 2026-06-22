@@ -73,46 +73,46 @@ export function AdminOverview() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Verification Pipeline */}
-        <div className="glass-card">
-          <h3 className="text-sm font-semibold text-blue-700 mb-4">Verification Pipeline</h3>
+        <div className="glass-card lg:col-span-1">
+          <h3 className="text-lg font-bold text-slate-800 mb-4">Verification Pipeline</h3>
 
           <div className="space-y-4">
             {/* Pipeline Flow Diagram */}
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-sm">
-                <div className="px-3 py-2 rounded bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[12px]">User Request</div>
+                <div className="px-3 py-2 rounded bg-slate-100 border border-slate-200 text-slate-700 text-[13px]">User Request</div>
                 <ArrowUpRight className="w-4 h-4 text-blue-500" />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div className="flex items-center gap-2 text-sm">
                   <div className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <div className="px-3 py-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[12px] flex-1">P2: Intent Check</div>
+                  <div className="px-3 py-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[13px] flex-1"><span className="font-bold">P2:</span> Intent Check</div>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <div className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <div className="px-3 py-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[12px] flex-1">P1: Scope Narrow</div>
+                  <div className="px-3 py-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[13px] flex-1"><span className="font-bold">P1:</span> Scope Narrow</div>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 text-sm">
-                <div className="px-3 py-2 rounded bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[12px] flex-1">P6: API Manifest</div>
+                <div className="px-3 py-2 rounded bg-slate-100 border border-slate-200 text-slate-700 text-[13px] flex-1"><span className="font-bold">P6:</span> API Manifest</div>
                 <ArrowUpRight className="w-4 h-4 text-blue-500" />
               </div>
 
               <div className="flex items-center gap-2 text-sm">
-                <div className="px-3 py-2 rounded bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[12px] flex-1">P7: Output Schema</div>
+                <div className="px-3 py-2 rounded bg-slate-100 border border-slate-200 text-slate-700 text-[13px] flex-1"><span className="font-bold">P7:</span> Output Schema</div>
                 <ArrowUpRight className="w-4 h-4 text-blue-500" />
               </div>
 
               <div className="flex items-center gap-2 text-sm">
-                <div className="px-3 py-2 rounded bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[12px] flex-1">P4: Hash Chain</div>
+                <div className="px-3 py-2 rounded bg-slate-100 border border-slate-200 text-slate-700 text-[13px] flex-1"><span className="font-bold">P4:</span> Hash Chain</div>
               </div>
             </div>
 
-            <div className="border-t border-slate-200 pt-4 grid grid-cols-3 gap-2 text-[12px] font-mono text-slate-700">
+            <div className="border-t border-slate-200 pt-4 grid grid-cols-3 gap-2 text-[12px] text-slate-700">
               <div>P6: 0.42ms</div>
               <div>P7: 0.38ms</div>
               <div>Delegation: 1.2ms</div>
@@ -121,12 +121,12 @@ export function AdminOverview() {
         </div>
 
         {/* Property Matrix */}
-        <div className="glass-card">
-          <h3 className="text-sm font-semibold text-blue-700 mb-4">Property Matrix</h3>
+        <div className="glass-card lg:col-span-2">
+          <h3 className="text-lg font-bold text-slate-800 mb-4">Property Matrix</h3>
 
           <div className="space-y-2 max-h-96 overflow-y-auto">
             {propertyMatrixData.map((prop) => (
-              <div key={prop.id} className="grid grid-cols-5 gap-2 text-xs p-2 rounded border border-slate-100 hover:border-blue-200 hover:bg-blue-50/50 transition-colors">
+              <div key={prop.id} className="grid grid-cols-5 gap-2 text-xs p-2 rounded border border-slate-200 hover:border-blue-200 hover:bg-blue-50/50 transition-colors">
                 <div className="text-blue-600 font-mono font-bold">{prop.id}</div>
                 <div className="text-slate-800 truncate">{prop.name}</div>
                 <div className="text-slate-700 text-[12px]">{prop.type}</div>
@@ -142,13 +142,13 @@ export function AdminOverview() {
 
       {/* Recent Events */}
       <div className="glass-card">
-        <h3 className="text-sm font-semibold text-blue-700 mb-4">Recent Events</h3>
+        <h3 className="text-lg font-bold text-slate-800 mb-4">Recent Events</h3>
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-slate-200">
-                <th className="text-left py-2 px-3 text-slate-700 font-semibold">Time</th>
+                <th className="text-left py-2 px-3 text-slate-600 font-semibold">Time</th>
                 <th className="text-left py-2 px-3 text-slate-700 font-semibold">Chain</th>
                 <th className="text-left py-2 px-3 text-slate-700 font-semibold">Src Agent</th>
                 <th className="text-left py-2 px-3 text-slate-700 font-semibold">Dst Agent</th>

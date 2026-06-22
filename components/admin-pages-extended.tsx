@@ -133,7 +133,7 @@ export function AdminBenchmark() {
 
           {/* Category Breakdown */}
           <div className="border-t border-slate-200 pt-6">
-            <h4 className="text-sm font-semibold text-slate-800 mb-4">Category Breakdown</h4>
+            <h4 className="text-lg font-semibold text-slate-800 mb-4">Category Breakdown</h4>
             <div className="space-y-2">
               {benchmarkCategoryData.map((cat, idx) => (
                 <div key={idx} className="p-3 rounded bg-slate-50 border border-slate-200">
@@ -160,7 +160,7 @@ export function AdminBenchmark() {
 
           {/* Red Team Results */}
           <div className="border-t border-slate-200 pt-6">
-            <h4 className="text-sm font-semibold text-slate-800 mb-4">Red Team Evaluation</h4>
+            <h4 className="text-lg font-semibold text-slate-800 mb-4">Red Team Evaluation</h4>
             <div className="space-y-2">
               {[
                 { eval: 'Black-box red team', attacks: 30, tpr: '100%', fpr: '0%' },
