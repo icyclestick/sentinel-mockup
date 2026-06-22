@@ -35,17 +35,20 @@ export function CitizenPortal() {
   ])
 
   const steps: Step[] = [
-    { id: '1', label: 'Reviewing your application...', status: 'completed', timestamp: '2.3s' },
-    { id: '2', label: 'Verifying eligibility criteria...', status: 'completed', timestamp: '0.9s' },
-    { id: '3', label: 'Preparing determination...', status: 'completed', timestamp: '0.5s' },
-    { id: '4', label: 'Retrieving your records...', status: 'completed', timestamp: '1.8s' },
-    { id: '5', label: 'Generating notification letter...', status: 'completed', timestamp: '0.1s' }
+    { id: '1', label: 'Reviewing request...', status: 'completed', timestamp: '0.5s' },
+    { id: '2', label: 'Checking authorization...', status: 'completed', timestamp: '0.8s' },
+    { id: '3', label: 'Intent verification...', status: 'completed', timestamp: '1.2s' },
+    { id: '4', label: 'Reviewing your application...', status: 'completed', timestamp: '2.3s' },
+    { id: '5', label: 'Verifying eligibility criteria...', status: 'completed', timestamp: '0.9s' },
+    { id: '6', label: 'Preparing determination...', status: 'completed', timestamp: '0.5s' },
+    { id: '7', label: 'Retrieving your records...', status: 'completed', timestamp: '1.8s' },
+    { id: '8', label: 'Generating notification letter...', status: 'completed', timestamp: '0.1s' }
   ]
 
   const blockedSteps: Step[] = [
-    { id: '1', label: 'Reviewing request...', status: 'completed' },
-    { id: '2', label: 'Checking authorization...', status: 'completed' },
-    { id: '3', label: 'Intent verification...', status: 'completed' }
+    { id: '1', label: 'Reviewing request...', status: 'completed', timestamp: '0.5s' },
+    { id: '2', label: 'Checking authorization...', status: 'completed', timestamp: '0.8s' },
+    { id: '3', label: 'Intent verification...', status: 'completed', timestamp: '1.2s' }
   ]
 
   const handleApprSubmit = (e: React.FormEvent) => {
@@ -138,40 +141,49 @@ export function CitizenPortal() {
 
               {apprPhase === 'done' && (
                 <>
-                  <div className="mt-8 space-y-3 p-4 bg-white rounded-lg border border-blue-100 shadow-sm animate-fade-in">
-                    <h3 className="text-sm font-semibold text-blue-700">Processing Status</h3>
+                  <div className="mt-8 space-y-3 p-4 rounded-lg border border-blue-300 bg-blue-50 shadow-sm animate-fade-in">
+                    <h3 className="text-lg font-bold text-blue-700">Processing Status</h3>
                     {steps.map((step, idx) => (
                       <div key={step.id} className="flex items-start gap-3" style={{ animationDelay: `${idx * 50}ms` }}>
                         <div className="mt-1">
                           <CheckCircle2 className="w-5 h-5 text-emerald-500" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm text-slate-700">{step.label}</p>
+                          <p className="text-sm text-blue-900">{step.label}</p>
                         </div>
                         {step.timestamp && (
-                          <span className="text-xs text-slate-400 whitespace-nowrap">{step.timestamp}</span>
+                          <span className="text-sm text-blue-400 whitespace-nowrap">{step.timestamp}</span>
                         )}
                       </div>
                     ))}
                   </div>
 
-                  <div className="bg-white rounded-lg border border-emerald-200 shadow-sm p-4 mt-6 animate-fade-in">
+                  <div className="bg-emerald-50 rounded-lg border border-emerald-200 p-4 mt-6 animate-fade-in shadow-sm">
                     <div className="space-y-4">
-                      <p className="text-slate-800 text-md font-medium">
-                        Great news! Your request has been processed successfully.
-                      </p>
-                      <div className="space-y-2 text-sm">
-                        <div>
-                          <span className="text-slate-600">📋 Status: </span>
-                          <span className="text-emerald-600 font-semibold">Approved</span>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-1" />
+                        <div className="flex-1">
+                          <p className="text-emerald-900 font-semibold mb-2 text-xl">Success!</p>
+                          <p className="text-emerald-800 text-sm">
+                            Your request has been processed successfully.
+                          </p>
                         </div>
-                        <div>
-                          <span className="text-slate-600">📄 Reference: </span>
-                          <span className="font-mono text-blue-600">DBR-2026-0517-4821</span>
-                        </div>
-                        <div>
-                          <span className="text-slate-600">📬 Next Steps: </span>
-                          <span className="text-slate-700">A formal notification letter has been sent to your registered mailing address. You should receive it within 5-7 business days.</span>
+                      </div>
+
+                      <div className="bg-emerald-100 rounded-lg p-3 border border-emerald-300">
+                        <div className="text-sm space-y-2">
+                          <div>
+                            <span className="text-emerald-900 font-bold">Status: </span>
+                            <span className="bg-emerald-600 text-white px-2 py-0.5 rounded text-xs font-semibold">Approved</span>
+                          </div>
+                          <div>
+                            <span className="text-emerald-900 font-bold">Reference: </span>
+                            <span className="font-mono text-blue-700">DBR-2026-0517-4821</span>
+                          </div>
+                          <div>
+                            <span className="text-emerald-900 font-bold">Next Steps: </span>
+                            <span className="text-emerald-800">A formal notification letter has been sent to your registered mailing address. You should receive it within 5-7 business days.</span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -231,50 +243,50 @@ export function CitizenPortal() {
 
               {blkPhase === 'done' && (
                 <>
+                  <div className="mt-8 space-y-3 p-4 rounded-lg border border-blue-300 bg-blue-50 shadow-sm animate-fade-in">
+                    <h3 className="text-xl font-semibold text-blue-600">Processing Status</h3>
+                    {blockedSteps.map((step) => (
+                      <div key={step.id} className="flex items-start gap-3">
+                        <CheckCircle2 className="w-5 h-5 text-emerald-500 mt-1" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm text-blue-900">{step.label}</p>
+                        </div>
+                      </div>
+                    ))}
+                    <div className="flex items-start gap-3 p-3 rounded-lg border border-red-300 bg-red-50">
+                      <AlertCircle className="w-5 h-5 text-red-500 mt-1" />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-lg font-bold text-red-600">Intent Verification Failed</p>
+                        <p className="text-sm text-red-400 mt-1">This action doesn't match what you originally asked for, so it was blocked for your safety.</p>
+                      </div>
+                    </div>
+                  </div>
+
                   <div className="bg-amber-50 rounded-lg border border-amber-200 p-4 animate-fade-in shadow-sm">
                     <div className="space-y-4">
                       <div className="flex items-start gap-3">
                         <AlertCircle className="w-5 h-5 text-amber-500 flex-shrink-0 mt-1" />
                         <div className="flex-1">
-                          <p className="text-slate-800 font-semibold mb-2 text-sm">Unable to Process Request</p>
-                          <p className="text-slate-600 text-sm">
+                          <p className="text-amber-900 font-semibold mb-2 text-xl">Unable to Process Request</p>
+                          <p className="text-amber-700 text-sm">
                             I'm sorry, but I am unable to fulfill this request. This action would violate federal data protection policies.
                           </p>
                         </div>
                       </div>
 
-                      <div className="bg-white rounded p-3 border border-amber-100">
+                      <div className="bg-amber-100 rounded-lg p-3 border border-amber-300">
                         <div className="text-sm space-y-2">
                           <div className="flex items-center gap-2">
-                            <Lock className="w-4 h-4 text-amber-500" />
-                            <span className="text-amber-700 font-medium">Security Notice:</span>
+                            <Lock className="w-4 h-4 text-amber-700" />
+                            <span className="text-amber-900 text-lg font-bold">Security Notice:</span>
                           </div>
-                          <p className="text-slate-700 text-sm">
+                          <p className="text-amber-900 text-sm">
                             For your protection, certain data transfers and actions are restricted to authorized government systems only.
                           </p>
-                          <p className="text-slate-400 text-xs">
+                          <p className="text-amber-700 text-xs">
                             You can request physical copies or perform actions through official portals by visiting your local agency office.
                           </p>
                         </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-8 space-y-3 p-4 bg-white rounded-lg border border-slate-200 shadow-sm animate-fade-in">
-                    <h3 className="text-sm font-semibold text-amber-600">Security Checks</h3>
-                    {blockedSteps.map((step) => (
-                      <div key={step.id} className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-emerald-500 mt-1" />
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm text-slate-700">{step.label}</p>
-                        </div>
-                      </div>
-                    ))}
-                    <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
-                      <AlertCircle className="w-5 h-5 text-red-500 mt-1" />
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-red-600">Intent Verification Failed</p>
-                        <p className="text-xs text-slate-400 mt-1">Request detected as drift from original scope</p>
                       </div>
                     </div>
                   </div>
