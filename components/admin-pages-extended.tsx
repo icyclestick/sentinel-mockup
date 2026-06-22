@@ -187,26 +187,26 @@ const severityColors: Record<string, { bg: string; border: string; text: string;
   CRITICAL: {
     bg: 'bg-red-50',
     border: 'border-red-300',
-    text: 'text-red-700',
+    text: 'text-red-800',
     desc: 'text-red-600',
     icon: 'text-red-500',
-    badge: 'bg-red-100 text-red-700',
+    badge: 'bg-red-400 text-white',
   },
   HIGH: {
     bg: 'bg-amber-50',
     border: 'border-amber-300',
-    text: 'text-amber-700',
+    text: 'text-amber-800',
     desc: 'text-amber-600',
     icon: 'text-amber-500',
-    badge: 'bg-amber-100 text-amber-700',
+    badge: 'bg-amber-400 text-white',
   },
   MEDIUM: {
     bg: 'bg-blue-50',
     border: 'border-blue-200',
-    text: 'text-blue-700',
+    text: 'text-blue-800',
     desc: 'text-blue-600',
     icon: 'text-blue-500',
-    badge: 'bg-blue-100 text-blue-700',
+    badge: 'bg-blue-400 text-white',
   },
 }
 
@@ -216,28 +216,28 @@ export function AdminThreatFeed() {
       <div className="glass-card border border-red-200">
         <h3 className="text-2xl font-semibold text-slate-700 mb-4">Threat Feed - Live Attack Log</h3>
 
-        <div className="space-y-2 max-h-96 overflow-y-auto">
+        <div className="space-y-2 overflow-y-auto">
           {threatFeedData.map((threat, idx) => {
             const colors = severityColors[threat.severity] ?? severityColors.MEDIUM
             return (
-            <div key={idx} className={`p-3 rounded border ${colors.bg} ${colors.border}`}>
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className={`text-xs font-mono ${colors.text}`}>
-                      {threat.time}
-                    </span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${colors.badge}`}>
-                      {threat.severity}
-                    </span>
+              <div key={idx} className={`p-3 rounded border ${colors.bg} ${colors.border}`}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className={`text-xs font-mono ${colors.text}`}>
+                        {threat.time}
+                      </span>
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${colors.badge}`}>
+                        {threat.severity}
+                      </span>
+                    </div>
+                    <p className={`text-lg font-bold ${colors.text}`}>{threat.type}</p>
+                    <p className={`text-sm mt-1 ${colors.desc}`}>{threat.description}</p>
+                    <p className="text-xs text-slate-600 mt-2">Source: <span className="text-blue-600">{threat.source}</span></p>
                   </div>
-                  <p className={`text-sm font-semibold font-mono ${colors.text}`}>{threat.type}</p>
-                  <p className={`text-sm mt-1 ${colors.desc}`}>{threat.description}</p>
-                  <p className="text-xs text-slate-600 mt-2">Source: <span className="text-blue-600">{threat.source}</span></p>
+                  <AlertTriangle className={`w-5 h-5 flex-shrink-0 mt-1 ${colors.icon}`} />
                 </div>
-                <AlertTriangle className={`w-5 h-5 flex-shrink-0 mt-1 ${colors.icon}`} />
               </div>
-            </div>
             )
           })}
         </div>
