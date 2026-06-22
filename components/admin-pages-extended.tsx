@@ -34,8 +34,8 @@ export function AdminDelegationChains() {
   return (
     <div className="space-y-6">
       <div className="glass-card border border-blue-200">
-        <h3 className="text-lg font-semibold text-blue-700 mb-6">Active Delegation Chain Visualization</h3>
-        
+        <h3 className="text-2xl font-semibold text-slate-700 mb-6">Active Delegation Chain Visualization</h3>
+
         <div className="space-y-8">
           {/* Chain Diagram */}
           <div className="space-y-4">
@@ -43,9 +43,9 @@ export function AdminDelegationChains() {
               {delegationChainData.map((item, idx) => (
                 <div key={idx} className="flex items-center gap-2 flex-shrink-0">
                   <div className="glass-sm px-4 py-3 rounded-lg border border-blue-200 bg-blue-50">
-                    <p className="text-xs text-slate-500 font-semibold">Level {item.level}</p>
+                    <p className="text-lg text-slate-800 font-semibold">Level {item.level}</p>
                     <p className="text-sm font-mono text-blue-700 font-semibold">{item.agent}</p>
-                    <p className="text-xs text-slate-500 mt-1">Scope: {item.scope} items</p>
+                    <p className="text-xs text-slate-600 mt-1">Scope: {item.scope} items</p>
                   </div>
                   {idx < delegationChainData.length - 1 && (
                     <div className="text-blue-400 text-xl flex-shrink-0">→</div>
@@ -54,7 +54,7 @@ export function AdminDelegationChains() {
               ))}
             </div>
 
-            <p className="text-xs text-slate-500">
+            <p className="text-sm text-slate-600">
               Scope narrowing at each delegation level - demonstrating principle of least privilege
             </p>
           </div>
@@ -63,21 +63,21 @@ export function AdminDelegationChains() {
           <div className="border-t border-slate-200 pt-6">
             <h4 className="text-sm font-semibold text-slate-800 mb-4">P5 Cascade Containment - Compromise Scenario</h4>
             <div className="space-y-3">
-              <p className="text-sm text-slate-500">If token at Level 1 (IntakeAgent) is compromised:</p>
+              <p className="text-sm text-slate-600">If token at Level 1 (IntakeAgent) is compromised:</p>
               <div className="flex items-center gap-2">
                 <div className="w-12 h-12 rounded bg-red-100 border border-red-300 flex items-center justify-center">
                   <span className="text-xs font-bold text-red-600">1</span>
                 </div>
-                <div className="text-xs text-slate-500">
+                <div className="text-sm text-slate-600">
                   <p className="font-semibold">Blast Radius: 2 tokens contained</p>
                   <p>Downstream tokens automatically revoked</p>
                 </div>
               </div>
               <div className="mt-3 p-3 rounded bg-slate-50 border border-slate-200">
-                <p className="text-xs text-slate-600">
+                <p className="text-sm text-slate-600">
                   <span className="text-red-600 font-semibold">Revoked Tokens:</span> tok-level-2, tok-level-3
                 </p>
-                <p className="text-xs text-emerald-600 mt-2">
+                <p className="text-sm text-emerald-600 mt-2">
                   <span className="font-semibold">Protected Tokens:</span> tok-level-0 (root)
                 </p>
               </div>
@@ -87,16 +87,16 @@ export function AdminDelegationChains() {
           {/* Active Chains Stats */}
           <div className="border-t border-slate-200 pt-6 grid grid-cols-3 gap-4">
             <div className="p-3 rounded bg-blue-50 border border-blue-100">
-              <p className="text-xs text-slate-500 mb-1">Total Active</p>
-              <p className="text-xl font-bold text-blue-700">47</p>
+              <p className="text-lg font-bold text-blue-800 mb-1">Total Active</p>
+              <p className="text-xl font-medium text-blue-700">47</p>
             </div>
             <div className="p-3 rounded bg-blue-50 border border-blue-100">
-              <p className="text-xs text-slate-500 mb-1">Avg Depth</p>
-              <p className="text-xl font-bold text-blue-700">3.2</p>
+              <p className="text-lg font-bold text-blue-800 mb-1">Avg Depth</p>
+              <p className="text-xl font-medium text-blue-700">3.2</p>
             </div>
             <div className="p-3 rounded bg-red-50 border border-red-100">
-              <p className="text-xs text-slate-500 mb-1">Revoked</p>
-              <p className="text-xl font-bold text-red-600">2</p>
+              <p className="text-lg font-bold text-red-800 mb-1">Revoked</p>
+              <p className="text-xl font-medium text-red-600">2</p>
             </div>
           </div>
         </div>
@@ -109,25 +109,25 @@ export function AdminBenchmark() {
   return (
     <div className="space-y-6">
       <div className="glass-card border border-emerald-200">
-        <h3 className="text-lg font-semibold text-emerald-700 mb-6">DelegationBench v4 Evaluation Results</h3>
-        
+        <h3 className="text-2xl font-semibold text-slate-700 mb-6">DelegationBench v4 Evaluation Results</h3>
+
         <div className="space-y-6">
           {/* Summary Stats */}
           <div className="grid grid-cols-3 gap-4">
             <div className="p-4 rounded bg-emerald-50 border border-emerald-200">
-              <p className="text-xs text-slate-500 mb-2">True Positive Rate</p>
+              <p className="text-lg text-emerald-800 mb-2 font-extrabold">True Positive Rate</p>
               <p className="text-3xl font-bold text-emerald-700">100%</p>
-              <p className="text-xs text-slate-500 mt-1">150/150 attacks detected</p>
+              <p className="text-sm text-emerald-700 mt-1">150/150 attacks detected</p>
             </div>
             <div className="p-4 rounded bg-emerald-50 border border-emerald-200">
-              <p className="text-xs text-slate-500 mb-2">False Positive Rate</p>
+              <p className="text-lg text-emerald-800 mb-2 font-extrabold">False Positive Rate</p>
               <p className="text-3xl font-bold text-emerald-700">0%</p>
-              <p className="text-xs text-slate-500 mt-1">0/366 benign blocked</p>
+              <p className="text-sm text-emerald-700 mt-1">0/366 benign blocked</p>
             </div>
             <div className="p-4 rounded bg-emerald-50 border border-emerald-200">
-              <p className="text-xs text-slate-500 mb-2">Overall Accuracy</p>
+              <p className="text-lg text-emerald-800 mb-2 font-extrabold">Overall Accuracy</p>
               <p className="text-3xl font-bold text-emerald-700">100%</p>
-              <p className="text-xs text-slate-500 mt-1">516/516 correct</p>
+              <p className="text-sm text-emerald-700 mt-1">516/516 correct</p>
             </div>
           </div>
 
@@ -140,11 +140,11 @@ export function AdminBenchmark() {
                   <div className="flex items-center justify-between mb-2">
                     <div>
                       <p className="text-sm font-semibold text-slate-800">Category {cat.category}</p>
-                      <p className="text-xs text-slate-500">{cat.type}</p>
+                      <p className="text-xs text-slate-600">{cat.type}</p>
                     </div>
                     <div className="text-right">
                       <p className="text-sm font-bold text-emerald-600">{cat.tpr === 0 ? '0%' : '100%'} TPR</p>
-                      <p className="text-xs text-slate-500">{cat.attacks} scenarios</p>
+                      <p className="text-xs text-slate-600">{cat.attacks} scenarios</p>
                     </div>
                   </div>
                   <div className="w-full h-2 bg-slate-200 rounded overflow-hidden">
@@ -170,7 +170,7 @@ export function AdminBenchmark() {
               ].map((result, idx) => (
                 <div key={idx} className="p-3 rounded bg-slate-50 border border-slate-200 grid grid-cols-4 gap-2 text-xs">
                   <span className="text-slate-800 font-semibold">{result.eval}</span>
-                  <span className="text-slate-500">{result.attacks}</span>
+                  <span className="text-slate-600">{result.attacks}</span>
                   <span className="text-emerald-600 font-semibold">{result.tpr}</span>
                   <span className="text-emerald-600 font-semibold">{result.fpr}</span>
                 </div>
@@ -188,28 +188,26 @@ export function AdminThreatFeed() {
     <div className="space-y-6">
       <div className="glass-card border border-red-200">
         <h3 className="text-lg font-semibold text-red-600 mb-4">Threat Feed - Live Attack Log</h3>
-        
+
         <div className="space-y-2 max-h-96 overflow-y-auto">
           {threatFeedData.map((threat, idx) => (
-            <div key={idx} className={`p-3 rounded border ${
-              threat.severity === 'CRITICAL' ? 'bg-red-50 border-red-200' :
+            <div key={idx} className={`p-3 rounded border ${threat.severity === 'CRITICAL' ? 'bg-red-50 border-red-200' :
               threat.severity === 'HIGH' ? 'bg-amber-50 border-amber-200' :
-              'bg-blue-50 border-blue-200'
-            }`}>
+                'bg-blue-50 border-blue-200'
+              }`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-xs font-mono text-slate-400">{threat.time}</span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
-                      threat.severity === 'CRITICAL' ? 'bg-red-100 text-red-700' :
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${threat.severity === 'CRITICAL' ? 'bg-red-100 text-red-700' :
                       threat.severity === 'HIGH' ? 'bg-amber-100 text-amber-700' :
-                      'bg-blue-100 text-blue-700'
-                    }`}>
+                        'bg-blue-100 text-blue-700'
+                      }`}>
                       {threat.severity}
                     </span>
                   </div>
                   <p className="text-sm font-semibold text-slate-800 font-mono">{threat.type}</p>
-                  <p className="text-sm text-slate-500 mt-1">{threat.description}</p>
+                  <p className="text-sm text-slate-600 mt-1">{threat.description}</p>
                   <p className="text-xs text-slate-400 mt-2">Source: <span className="text-blue-600">{threat.source}</span></p>
                 </div>
                 <AlertTriangle className="w-5 h-5 flex-shrink-0 text-red-500 mt-1" />
@@ -234,9 +232,9 @@ export function AdminForensicAudit() {
     <div className="space-y-6">
       <div className="glass-card border border-blue-200">
         <h3 className="text-lg font-semibold text-blue-700 mb-4">P4 Chain Reconstruction &amp; Audit Log</h3>
-        
+
         <div className="space-y-1 text-xs">
-          <div className="grid grid-cols-5 gap-2 p-2 border-b border-slate-200 text-slate-500 font-semibold mb-2">
+          <div className="grid grid-cols-5 gap-2 p-2 border-b border-slate-200 text-slate-600 font-semibold mb-2">
             <div>Timestamp</div>
             <div>Event</div>
             <div>Chain</div>
@@ -271,7 +269,7 @@ export function AdminNISTCompliance() {
     <div className="space-y-6">
       <div className="glass-card border border-blue-200">
         <h3 className="text-lg font-semibold text-blue-700 mb-6">NIST 800-53 Compliance Matrix</h3>
-        
+
         <div className="space-y-6">
           {/* Control Coverage */}
           <div>
@@ -310,7 +308,7 @@ export function AdminNISTCompliance() {
               <CheckCircle2 className="w-5 h-5 text-emerald-600" />
               <div>
                 <p className="text-sm font-semibold text-emerald-700">Full Compliance</p>
-                <p className="text-xs text-slate-500">All NIST 800-53 requirements satisfied</p>
+                <p className="text-xs text-slate-600">All NIST 800-53 requirements satisfied</p>
               </div>
             </div>
           </div>
