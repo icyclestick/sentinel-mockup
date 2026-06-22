@@ -115,9 +115,8 @@ export function AdminAgentRegistry() {
       {agents.map((agent, idx) => (
         <div
           key={agent.name}
-          className={`glass-card h-full flex flex-col rounded-xl border p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md ${
-            agent.status === 'UNREGISTERED' ? 'border-red-200 bg-red-50/30' : 'border-blue-100'
-          }`}
+          className={`glass-card h-full flex flex-col rounded-xl border p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md ${agent.status === 'UNREGISTERED' ? 'border-red-200 bg-red-50/30' : 'border-blue-100'
+            }`}
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
@@ -125,9 +124,8 @@ export function AdminAgentRegistry() {
               <p className="truncate text-xs text-slate-500 font-mono">did:fed:{agent.name.toLowerCase()}</p>
             </div>
             <span
-              className={`shrink-0 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${
-                agent.status === 'UNREGISTERED' ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'
-              }`}
+              className={`shrink-0 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${agent.status === 'UNREGISTERED' ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'
+                }`}
             >
               {agent.status === 'UNREGISTERED' ? 'Unregistered' : 'Registered'}
             </span>
@@ -135,12 +133,11 @@ export function AdminAgentRegistry() {
 
           <div className="mt-4 flex flex-wrap gap-2">
             <span
-              className={`rounded px-2 py-1 text-[10px] font-semibold ${
-                agent.org === 'HHS' ? 'bg-blue-100 text-blue-700' :
+              className={`rounded px-2 py-1 text-[10px] font-semibold ${agent.org === 'HHS' ? 'bg-blue-100 text-blue-700' :
                 agent.org === 'SSA' ? 'bg-purple-100 text-purple-700' :
-                agent.org === 'CONTRACTOR' ? 'bg-amber-100 text-amber-700' :
-                'bg-red-100 text-red-700'
-              }`}
+                  agent.org === 'CONTRACTOR' ? 'bg-amber-100 text-amber-700' :
+                    'bg-red-100 text-red-700'
+                }`}
             >
               {agent.org}
             </span>
@@ -153,7 +150,7 @@ export function AdminAgentRegistry() {
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Capabilities</p>
             <div className="flex flex-wrap gap-2">
               {agent.capabilities.map((cap, i) => (
-                <span key={i} className="rounded bg-slate-100 px-2.5 py-1 text-[10px] text-slate-600 font-medium">
+                <span key={i} className="rounded bg-slate-100 px-2.5 py-1 text-[14px] text-slate-600 font-medium">
                   {cap}
                 </span>
               ))}
@@ -170,7 +167,7 @@ export function AdminP2Model() {
     <div className="space-y-6">
       <div className="glass-card border border-blue-200">
         <h3 className="text-lg font-semibold text-blue-700 mb-4">Contrastive P2 Intent Verification</h3>
-        
+
         <div className="space-y-6">
           {/* Architecture */}
           <div className="space-y-3">
