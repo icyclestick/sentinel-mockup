@@ -114,7 +114,7 @@ export function AdminAgentRegistry() {
     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 items-stretch">
       {agents.map((agent, idx) => (
         <div
-          key={idx}
+          key={agent.name}
           className={`glass-card h-full flex flex-col rounded-xl border p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-400/50 ${
             agent.status === 'UNREGISTERED' ? 'border-rose-400/30 bg-rose-400/5' : 'border-cyan-400/30'
           }`}
