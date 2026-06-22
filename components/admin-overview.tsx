@@ -44,6 +44,11 @@ const recentEvents = [
 export function AdminOverview() {
   return (
     <div className="space-y-6">
+      <div className="mb-5">
+        <h2 className="text-2xl font-semibold text-slate-800">Dashboard Overview</h2>
+        <p className="text-sm text-slate-500 mt-1">High-level summary of active delegation chains, token issuance metrics, verification pipeline status, and recent security events across the SentinelAgent deployment.</p>
+      </div>
+
       {/* KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {kpiData.map((kpi, idx) => (

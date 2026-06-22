@@ -34,7 +34,8 @@ export function AdminDelegationChains() {
   return (
     <div className="space-y-6">
       <div className="glass-card border border-blue-200">
-        <h3 className="text-2xl font-semibold text-slate-700 mb-6">Active Delegation Chain Visualization</h3>
+        <h3 className="text-2xl font-semibold text-slate-700 mb-2">Active Delegation Chain Visualization</h3>
+        <p className="text-sm text-slate-500 mb-4">Visual representation of active delegation chains demonstrating progressive scope narrowing at each delegation level and the P5 cascade containment model for compromise blast-radius analysis.</p>
 
         <div className="space-y-8">
           {/* Chain Diagram */}
@@ -109,7 +110,8 @@ export function AdminBenchmark() {
   return (
     <div className="space-y-6">
       <div className="glass-card border border-emerald-200">
-        <h3 className="text-2xl font-semibold text-slate-700 mb-6">DelegationBench v4 Evaluation Results</h3>
+        <h3 className="text-2xl font-semibold text-slate-700 mb-2">DelegationBench v4 Evaluation Results</h3>
+        <p className="text-sm text-slate-500 mb-4">Comprehensive evaluation results from the DelegationBench v4 benchmark suite, including per-category attack detection rates, false-positive analysis, and independent red-team validation outcomes.</p>
 
         <div className="space-y-6">
           {/* Summary Stats */}
@@ -214,7 +216,8 @@ export function AdminThreatFeed() {
   return (
     <div className="space-y-6">
       <div className="glass-card border border-red-200">
-        <h3 className="text-2xl font-semibold text-slate-700 mb-4">Threat Feed - Live Attack Log</h3>
+        <h3 className="text-2xl font-semibold text-slate-700 mb-2">Threat Feed - Live Attack Log</h3>
+        <p className="text-sm text-slate-500 mb-4">Live chronological log of security violations detected by the verification pipeline, color-coded by severity level with violation type, description, and source agent attribution.</p>
 
         <div className="space-y-2 overflow-y-auto">
           {threatFeedData.map((threat, idx) => {
@@ -257,7 +260,8 @@ export function AdminForensicAudit() {
   return (
     <div className="space-y-6">
       <div className="glass-card border border-blue-200">
-        <h3 className="text-2xl font-semibold text-slate-700 mb-4">P4 Chain Reconstruction &amp; Audit Log</h3>
+        <h3 className="text-2xl font-semibold text-slate-700 mb-2">P4 Chain Reconstruction &amp; Audit Log</h3>
+        <p className="text-sm text-slate-500 mb-4">Cryptographic audit trail powered by the P4 forensic hash chain, enabling full delegation tree reconstruction and tamper-evident verification from any node in the delegation history.</p>
 
         <div className="space-y-1 text-xs">
           <div className="grid grid-cols-5 gap-2 p-2 border-b border-slate-200 text-slate-800 font-semibold mb-2">
@@ -294,7 +298,8 @@ export function AdminNISTCompliance() {
   return (
     <div className="space-y-6">
       <div className="glass-card border border-blue-200">
-        <h3 className="text-2xl font-semibold text-slate-700 mb-6">NIST 800-53 Compliance Matrix</h3>
+        <h3 className="text-2xl font-semibold text-slate-700 mb-2">NIST 800-53 Compliance Matrix</h3>
+        <p className="text-sm text-slate-500 mb-4">Mapping of implemented SentinelAgent security properties to NIST SP 800-53 control families, with per-organization policy profiles and overall compliance verification status.</p>
 
         <div className="space-y-6">
           {/* Control Coverage */}
