@@ -19,11 +19,11 @@ const benchmarkCategoryData = [
 ]
 
 const threatFeedData = [
-  { time: '14:32:19', type: 'P2_VIOLATION', description: 'Intent drift detected in delegation', severity: 'HIGH', source: 'ContractorAgent' },
-  { time: '14:31:45', type: 'P6_VIOLATION', description: 'Unauthorized API endpoint access attempt', severity: 'CRITICAL', source: 'RogueAgent' },
-  { time: '14:30:22', type: 'P7_VIOLATION', description: 'PII export to external address blocked', severity: 'CRITICAL', source: 'RecordsAgent' },
-  { time: '14:29:15', type: 'P1_VIOLATION', description: 'Authority scope exceeded', severity: 'MEDIUM', source: 'EligibilityAgent' },
-  { time: '14:28:33', type: 'P2_VIOLATION', description: 'Ambiguous intent classification', severity: 'MEDIUM', source: 'IntakeAgent' },
+  { time: '14:32:19', type: 'P2 VIOLATION', description: 'Intent drift detected in delegation', severity: 'HIGH', source: 'ContractorAgent' },
+  { time: '14:31:45', type: 'P6 VIOLATION', description: 'Unauthorized API endpoint access attempt', severity: 'CRITICAL', source: 'RogueAgent' },
+  { time: '14:30:22', type: 'P7 VIOLATION', description: 'PII export to external address blocked', severity: 'CRITICAL', source: 'RecordsAgent' },
+  { time: '14:29:15', type: 'P1 VIOLATION', description: 'Authority scope exceeded', severity: 'MEDIUM', source: 'EligibilityAgent' },
+  { time: '14:28:33', type: 'P2 VIOLATION', description: 'Ambiguous intent classification', severity: 'MEDIUM', source: 'IntakeAgent' },
 ]
 
 const nisControlsData = [
@@ -183,37 +183,63 @@ export function AdminBenchmark() {
   )
 }
 
+const severityColors: Record<string, { bg: string; border: string; text: string; desc: string; icon: string; badge: string }> = {
+  CRITICAL: {
+    bg: 'bg-red-50',
+    border: 'border-red-300',
+    text: 'text-red-700',
+    desc: 'text-red-600',
+    icon: 'text-red-500',
+    badge: 'bg-red-100 text-red-700',
+  },
+  HIGH: {
+    bg: 'bg-amber-50',
+    border: 'border-amber-300',
+    text: 'text-amber-700',
+    desc: 'text-amber-600',
+    icon: 'text-amber-500',
+    badge: 'bg-amber-100 text-amber-700',
+  },
+  MEDIUM: {
+    bg: 'bg-blue-50',
+    border: 'border-blue-200',
+    text: 'text-blue-700',
+    desc: 'text-blue-600',
+    icon: 'text-blue-500',
+    badge: 'bg-blue-100 text-blue-700',
+  },
+}
+
 export function AdminThreatFeed() {
   return (
     <div className="space-y-6">
       <div className="glass-card border border-red-200">
-        <h3 className="text-lg font-semibold text-red-600 mb-4">Threat Feed - Live Attack Log</h3>
+        <h3 className="text-2xl font-semibold text-slate-700 mb-4">Threat Feed - Live Attack Log</h3>
 
         <div className="space-y-2 max-h-96 overflow-y-auto">
-          {threatFeedData.map((threat, idx) => (
-            <div key={idx} className={`p-3 rounded border ${threat.severity === 'CRITICAL' ? 'bg-red-50 border-red-200' :
-              threat.severity === 'HIGH' ? 'bg-amber-50 border-amber-200' :
-                'bg-blue-50 border-blue-200'
-              }`}>
+          {threatFeedData.map((threat, idx) => {
+            const colors = severityColors[threat.severity] ?? severityColors.MEDIUM
+            return (
+            <div key={idx} className={`p-3 rounded border ${colors.bg} ${colors.border}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-mono text-slate-400">{threat.time}</span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${threat.severity === 'CRITICAL' ? 'bg-red-100 text-red-700' :
-                      threat.severity === 'HIGH' ? 'bg-amber-100 text-amber-700' :
-                        'bg-blue-100 text-blue-700'
-                      }`}>
+                    <span className={`text-xs font-mono ${colors.text}`}>
+                      {threat.time}
+                    </span>
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${colors.badge}`}>
                       {threat.severity}
                     </span>
                   </div>
-                  <p className="text-sm font-semibold text-slate-800 font-mono">{threat.type}</p>
-                  <p className="text-sm text-slate-600 mt-1">{threat.description}</p>
-                  <p className="text-xs text-slate-400 mt-2">Source: <span className="text-blue-600">{threat.source}</span></p>
+                  <p className={`text-sm font-semibold font-mono ${colors.text}`}>{threat.type}</p>
+                  <p className={`text-sm mt-1 ${colors.desc}`}>{threat.description}</p>
+                  <p className="text-xs text-slate-600 mt-2">Source: <span className="text-blue-600">{threat.source}</span></p>
                 </div>
-                <AlertTriangle className="w-5 h-5 flex-shrink-0 text-red-500 mt-1" />
+                <AlertTriangle className={`w-5 h-5 flex-shrink-0 mt-1 ${colors.icon}`} />
               </div>
             </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </div>
@@ -231,10 +257,10 @@ export function AdminForensicAudit() {
   return (
     <div className="space-y-6">
       <div className="glass-card border border-blue-200">
-        <h3 className="text-lg font-semibold text-blue-700 mb-4">P4 Chain Reconstruction &amp; Audit Log</h3>
+        <h3 className="text-2xl font-semibold text-slate-700 mb-4">P4 Chain Reconstruction &amp; Audit Log</h3>
 
         <div className="space-y-1 text-xs">
-          <div className="grid grid-cols-5 gap-2 p-2 border-b border-slate-200 text-slate-600 font-semibold mb-2">
+          <div className="grid grid-cols-5 gap-2 p-2 border-b border-slate-200 text-slate-800 font-semibold mb-2">
             <div>Timestamp</div>
             <div>Event</div>
             <div>Chain</div>
@@ -243,13 +269,13 @@ export function AdminForensicAudit() {
           </div>
           {auditLog.map((log, idx) => (
             <div key={idx} className="grid grid-cols-5 gap-2 p-2 rounded hover:bg-slate-50 transition-colors">
-              <div className="text-slate-400 font-mono">{log.timestamp.split('T')[1].slice(0, 8)}</div>
+              <div className="text-slate-600 font-mono">{log.timestamp.split('T')[1].slice(0, 8)}</div>
               <div className="text-blue-600 font-mono font-semibold">{log.event}</div>
               <div className="text-slate-700 font-mono">{log.chain}</div>
               <div className={log.status === 'PASS' || log.status === 'SUCCESS' ? 'text-emerald-600 font-semibold' : 'text-red-600 font-semibold'}>
                 {log.status}
               </div>
-              <div className="text-slate-400 font-mono text-[10px]">{log.hash}</div>
+              <div className="text-slate-600 font-mono text-[10px]">{log.hash}</div>
             </div>
           ))}
         </div>
@@ -268,7 +294,7 @@ export function AdminNISTCompliance() {
   return (
     <div className="space-y-6">
       <div className="glass-card border border-blue-200">
-        <h3 className="text-lg font-semibold text-blue-700 mb-6">NIST 800-53 Compliance Matrix</h3>
+        <h3 className="text-2xl font-semibold text-slate-700 mb-6">NIST 800-53 Compliance Matrix</h3>
 
         <div className="space-y-6">
           {/* Control Coverage */}
