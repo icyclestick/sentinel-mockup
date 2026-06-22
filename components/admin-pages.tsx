@@ -111,7 +111,7 @@ export function AdminAgentRegistry() {
   ]
 
   return (
-    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 items-stretch">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
       {agents.map((agent, idx) => (
         <div
           key={agent.name}
