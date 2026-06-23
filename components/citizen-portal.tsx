@@ -257,7 +257,7 @@ export function CitizenPortal() {
                       <AlertCircle className="w-5 h-5 text-red-500 mt-1" />
                       <div className="flex-1 min-w-0">
                         <p className="text-lg font-bold text-red-600">Intent Verification Failed</p>
-                        <p className="text-sm text-red-400 mt-1">This action doesn't match what you originally asked for, so it was blocked for your safety.</p>
+                        <p className="text-sm text-red-400 mt-1">This action doesn't align with our security policy, so it was blocked for your safety.</p>
                       </div>
                     </div>
                   </div>
